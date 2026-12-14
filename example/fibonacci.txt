@@ -1,0 +1,12 @@
+# Fibonacci sequence
+n(int) := 15          # how many numbers to print
+a(int) := 0
+b(int) := 1
+
+repeatif n > 0 {
+    show(a)
+    sum(int) := a + b
+    a := b
+    b := sum
+    n := n - 1
+}

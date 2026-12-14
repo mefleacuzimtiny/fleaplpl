@@ -1,0 +1,7 @@
+x(int) := 10   # declaration
+repeatif x > 0 {
+    x % 2 == 0 => { x := x - 1 }
+    ~ x != 5 => { x := x - 2 }
+    ~ => { x := x-1 }
+    show (x)
+}

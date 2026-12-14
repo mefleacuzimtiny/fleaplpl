@@ -36,10 +36,10 @@ static void skip_newlines(Parser *p) {
 
 /* ---------------- expressions ---------------- */
 
-static Node* expression(Parser* p);
+static Node *expression(Parser *p);
 
-static Node* binary(Token op, Node* left, Node* right) {
-    Node* n = new_node(NODE_BINARY, op);
+static Node *binary(Token op, Node *left, Node *right) {
+    Node *n = new_node(NODE_BINARY, op);
     n->text = copy_text(op);
     add_kid(n, left);
     add_kid(n, right);
@@ -47,7 +47,7 @@ static Node* binary(Token op, Node* left, Node* right) {
 }
 
 /* primary = NUMBER | IDENT | "(" expression ")" */
-static Node* primary(Parser* p) {
+static Node *primary(Parser *p) {
     Token t = p->cur;
     if (t.type == TOK_NUMBER) {
         Node *n = new_node(NODE_NUMBER, t);
@@ -77,7 +77,7 @@ static Node* primary(Parser* p) {
 }
 
 /* unary = "-" unary | primary */
-static Node* unary(Parser* p) {
+static Node *unary(Parser *p) {
     if (p->cur.type != TOK_MINUS) return primary(p);
     Node *n = new_node(NODE_NEGATE, p->cur);
     advance(p);
@@ -86,7 +86,7 @@ static Node* unary(Parser* p) {
 }
 
 /* term = unary { ("*" | "/" | "%") unary } */
-static Node* term(Parser* p) {
+static Node *term(Parser *p) {
     Node *left = unary(p);
     while (p->cur.type == TOK_STAR || p->cur.type == TOK_SLASH ||
            p->cur.type == TOK_PERCENT) {
@@ -98,7 +98,7 @@ static Node* term(Parser* p) {
 }
 
 /* sum = term { ("+" | "-") term } */
-static Node* sum(Parser* p) {
+static Node *sum(Parser *p) {
     Node *left = term(p);
     while (p->cur.type == TOK_PLUS || p->cur.type == TOK_MINUS) {
         Token op = p->cur;
@@ -109,7 +109,7 @@ static Node* sum(Parser* p) {
 }
 
 /* expression = sum [ comparison sum ] */
-static Node* expression(Parser* p) {
+static Node *expression(Parser *p) {
     Node *left = sum(p);
     TokenType t = p->cur.type;
     if (t == TOK_EQ || t == TOK_NE || t == TOK_LT ||
@@ -123,10 +123,10 @@ static Node* expression(Parser* p) {
 
 /* ---------------- statements ---------------- */
 
-static Node* statement(Parser* p);
+static Node *statement(Parser *p);
 
 /* Parse statements into `parent` until the `end` token. */
-static void statement_list(Parser* p, Node* parent, TokenType end) {
+static void statement_list(Parser *p, Node *parent, TokenType end) {
     skip_newlines(p);
     while (p->cur.type != end && p->cur.type != TOK_EOF) {
         add_kid(parent, statement(p));
@@ -137,7 +137,7 @@ static void statement_list(Parser* p, Node* parent, TokenType end) {
 }
 
 /* block = "{" statement_list "}" */
-static Node* block(Parser* p) {
+static Node *block(Parser *p) {
     skip_newlines(p);
     Node *n = new_node(NODE_BLOCK, p->cur);
     expect(p, TOK_LBRACE, "'{'");
@@ -147,7 +147,7 @@ static Node* block(Parser* p) {
 }
 
 /* if = expr "=>" block { "~" expr "=>" block } [ "~" "=>" block ] */
-static Node* if_statement(Parser* p) {
+static Node *if_statement(Parser *p) {
     Node *n = new_node(NODE_IF, p->cur);
     Node *first = new_node(NODE_BRANCH, p->cur);
     add_kid(first, expression(p));
@@ -178,7 +178,7 @@ static Node* if_statement(Parser* p) {
     }
 }
 
-static Node* statement(Parser* p) {
+static Node *statement(Parser *p) {
     if (p->cur.type == TOK_REPEATIF) {
         Node *n = new_node(NODE_REPEATIF, p->cur);
         advance(p);
@@ -228,7 +228,7 @@ static Node* statement(Parser* p) {
     return if_statement(p);
 }
 
-Node* parse(const Token* tokens) {
+Node *parse(const Token *tokens) {
     Parser p = { tokens, tokens[0] };
     advance(&p);
     Node *program = new_node(NODE_PROGRAM, p.cur);
