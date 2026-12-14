@@ -19,13 +19,13 @@ The design of the language follows a combination of mathematical notation and En
 Another example is the assignment notation. Though currently, the equivalence checking symbol `==` consists of two `=` symbols, they can be replaced with just one `=` due to the pseudocode-like assignment notation symbol `:=`, inspired by BNF and Pascal language syntax. It was also chosen as it is the most common pseudocode assignment symbol used in many computing and discrete mathematics textbooks.
 
 On the English side of things, I have chosen to opt for the keyword `repeatif` over `while`, as personally, I always believed `while` to be slightly ambiguous in its mental visualization. In contrast to `while`, `repeatif` provides the notion of the sequential nature of program instructions more clearly; however, both mean the same thing.
-![Railroad diagram showing the grammar statements and their possible syntax paths.](railroad_statements.png)
+![Railroad diagram showing the grammar statements and their possible syntax paths.](doc/railroad_statements.png)
 
 Flea++ follows the classic C-style convention of statements. They are exactly the same in Flea++ as in C.
-![Railroad diagram illustrating the grammar expressions used in the railroad notation.](railroad_expressions.png)
+![Railroad diagram illustrating the grammar expressions used in the railroad notation.](doc/railroad_expressions.png)
 
 The following railroad diagrams define the basic building blocks of the language, the tokens themselves.
-![Railroad diagram illustrating the tokens recognized by the grammar.](railroad_tokens.png)
+![Railroad diagram illustrating the tokens recognized by the grammar.](doc/railroad_tokens.png)
 
 ### Example Code
 ```
@@ -297,13 +297,13 @@ The compiler is divided into three parts: lexer/tokenizer, parser, and codegen. 
 
 ## FSM
 The Lexer uses the Finite State Machine (or FSM) depicted in the diagram below. A separate, purely Next-State-Table-based implementation of the lexer is provided in the source files, and although it is not used, it is compatible and can be swapped outright with the current lexer. However, it is there for experimentation purposes.
-![Finite state machine (FSM) diagram illustrating the lexer states and transitions used to recognize input tokens.](lexer_fsm.svg)
+![Finite state machine (FSM) diagram illustrating the lexer states and transitions used to recognize input tokens.](doc/lexer_fsm.svg)
 
 ## Sequence Diagrams
 The generation of the code was written in C. Provided below are some sequence diagrams to help understand the overall behavioral structure of the program itself, the parser as well as the code generator.
-![Overview diagram illustrating the overall sequence processing and compilation workflow.](seq_overall.png)
-![Sequence code generation diagram showing how parsed sequences are translated into generated code.](seq_codegen.png)
-![Sequence parser diagram showing the parsing structure and flow of sequence input.](seq_parser.png)
+![Overview diagram illustrating the overall sequence processing and compilation workflow.](doc/seq_overall.png)
+![Sequence code generation diagram showing how parsed sequences are translated into generated code.](doc/seq_codegen.png)
+![Sequence parser diagram showing the parsing structure and flow of sequence input.](doc/seq_parser.png)
 
 ## Future Work
 In the near future, Flea++ is meant to mature in the following ways overtime:
